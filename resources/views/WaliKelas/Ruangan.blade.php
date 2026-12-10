@@ -19,7 +19,7 @@
                             300: '#a3be9f',
                             500: '#52796f',
                             600: '#3a5a40',
-                            700: '#2f4836',
+                             700: '#2f4836',
                             800: '#23382b',
                             900: '#19281f',
                         }
@@ -86,10 +86,12 @@
 
         <!-- Logout Button -->
         <div class="p-4 border-t border-sage-100">
-            <a href="#" class="flex items-center gap-3 px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50 rounded-xl transition">
-                <i data-lucide="log-out" class="w-5 h-5"></i>
-                <span>Keluar</span>
-            </a>
+           <form method="POST" action="{{ route('logout') }}">
+    @csrf
+    <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-medium text-red-600 hover:bg-red-50 rounded-xl transition">
+        <i data-lucide="log-out" class="w-5 h-5"></i><span>Keluar</span>
+    </button>
+</form>
         </div>
     </aside>
 
@@ -160,144 +162,57 @@
                 </div>
             </div>
 
-            <!-- ROOM CARDS GRID -->
-            <div id="roomGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                
-                <!-- Room 1A -->
-                <div class="room-card bg-white border border-slate-100 p-5 rounded-2xl flex items-center justify-between shadow-sm hover:border-sage-200 transition cursor-pointer group" data-status="normal" data-name="ruang kelas 1a">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full border-2 border-sage-600 bg-sage-50 text-sage-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="thermometer" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <h5 class="font-bold text-slate-800 text-base">Ruang Kelas 1A</h5>
-                            <p class="text-xs text-slate-400 font-medium">Lantai 1 • Sensor aktif</p>
-                            <p class="text-xs text-slate-600 font-semibold mt-1">25,8°C <span class="text-slate-300 font-normal">|</span> 62% kelembapan</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-xs font-semibold bg-sage-100 text-sage-800 px-3 py-1 rounded-full">Normal</span>
-                        <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:translate-x-1 transition"></i>
-                    </div>
+<div id="roomGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @forelse ($rooms as $room)
+        @php
+            $r = $room->latestReading;
+            $warn = $room->status === 'warning';
+        @endphp
+        <div class="room-card bg-white border {{ $warn ? 'border-amber-200/80 hover:border-amber-300' : 'border-slate-100 hover:border-sage-200' }} p-5 rounded-2xl flex items-center justify-between shadow-sm transition cursor-pointer group"
+             data-status="{{ $room->status }}" data-name="{{ strtolower($room->name) }}">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full border-2 {{ $warn ? 'border-amber-600 bg-amber-50 text-amber-600' : 'border-sage-600 bg-sage-50 text-sage-600' }} flex items-center justify-center shrink-0">
+                    <i data-lucide="{{ $warn ? 'thermometer-sun' : 'thermometer' }}" class="w-6 h-6"></i>
                 </div>
-
-                <!-- Room 1B -->
-                <div class="room-card bg-white border border-slate-100 p-5 rounded-2xl flex items-center justify-between shadow-sm hover:border-sage-200 transition cursor-pointer group" data-status="normal" data-name="ruang kelas 1b">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full border-2 border-sage-600 bg-sage-50 text-sage-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="thermometer" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <h5 class="font-bold text-slate-800 text-base">Ruang Kelas 1B</h5>
-                            <p class="text-xs text-slate-400 font-medium">Lantai 1 • Sensor aktif</p>
-                            <p class="text-xs text-slate-600 font-semibold mt-1">27,2°C <span class="text-slate-300 font-normal">|</span> 58% kelembapan</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-xs font-semibold bg-sage-100 text-sage-800 px-3 py-1 rounded-full">Normal</span>
-                        <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:translate-x-1 transition"></i>
-                    </div>
-                </div>
-
-                <!-- Room 2A (Peringatan) -->
-                <div class="room-card bg-white border border-amber-200/80 p-5 rounded-2xl flex items-center justify-between shadow-sm hover:border-amber-300 transition cursor-pointer group" data-status="warning" data-name="ruang kelas 2a">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full border-2 border-amber-600 bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="thermometer-sun" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <h5 class="font-bold text-slate-800 text-base">Ruang Kelas 2A</h5>
-                            <p class="text-xs text-slate-400 font-medium">Lantai 2 • Sensor aktif</p>
-                            <p class="text-xs text-amber-700 font-semibold mt-1">29,4°C <span class="text-slate-300 font-normal">|</span> 65% kelembapan</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Peringatan</span>
-                        <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:translate-x-1 transition"></i>
-                    </div>
-                </div>
-
-                <!-- Room 2B -->
-                <div class="room-card bg-white border border-slate-100 p-5 rounded-2xl flex items-center justify-between shadow-sm hover:border-sage-200 transition cursor-pointer group" data-status="normal" data-name="ruang kelas 2b">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full border-2 border-sage-600 bg-sage-50 text-sage-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="thermometer" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <h5 class="font-bold text-slate-800 text-base">Ruang Kelas 2B</h5>
-                            <p class="text-xs text-slate-400 font-medium">Lantai 2 • Sensor aktif</p>
-                            <p class="text-xs text-slate-600 font-semibold mt-1">24,1°C <span class="text-slate-300 font-normal">|</span> 60% kelembapan</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-xs font-semibold bg-sage-100 text-sage-800 px-3 py-1 rounded-full">Normal</span>
-                        <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:translate-x-1 transition"></i>
-                    </div>
-                </div>
-
-                <!-- Room 3A -->
-                <div class="room-card bg-white border border-slate-100 p-5 rounded-2xl flex items-center justify-between shadow-sm hover:border-sage-200 transition cursor-pointer group" data-status="normal" data-name="ruang kelas 3a">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full border-2 border-sage-600 bg-sage-50 text-sage-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="thermometer" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <h5 class="font-bold text-slate-800 text-base">Ruang Kelas 3A</h5>
-                            <p class="text-xs text-slate-400 font-medium">Lantai 3 • Sensor aktif</p>
-                            <p class="text-xs text-slate-600 font-semibold mt-1">26,0°C <span class="text-slate-300 font-normal">|</span> 61% kelembapan</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-xs font-semibold bg-sage-100 text-sage-800 px-3 py-1 rounded-full">Normal</span>
-                        <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:translate-x-1 transition"></i>
-                    </div>
-                </div>
-
-                <!-- Lab Komputer (Peringatan) -->
-                <div class="room-card bg-white border border-amber-200/80 p-5 rounded-2xl flex items-center justify-between shadow-sm hover:border-amber-300 transition cursor-pointer group" data-status="warning" data-name="lab komputer">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full border-2 border-amber-600 bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="thermometer-sun" class="w-6 h-6"></i>
-                        </div>
-                        <div>
-                            <h5 class="font-bold text-slate-800 text-base">Lab Komputer</h5>
-                            <p class="text-xs text-slate-400 font-medium">Lantai 2 • Sensor aktif</p>
-                            <p class="text-xs text-amber-700 font-semibold mt-1">28,8°C <span class="text-slate-300 font-normal">|</span> 70% kelembapan</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-3 py-1 rounded-full">Peringatan</span>
-                        <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:translate-x-1 transition"></i>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- SUMMARY METRICS BOX (RINGKASAN) -->
-            <div class="pt-6">
-                <h4 class="text-base font-bold text-slate-800 mb-3">Ringkasan</h4>
-                <div class="grid grid-cols-3 gap-4 max-w-2xl">
-                    
-                    <!-- Total Ruangan -->
-                    <div class="bg-white border border-slate-200 p-4 rounded-2xl text-center shadow-sm">
-                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">RUANGAN</p>
-                        <p class="text-2xl font-extrabold text-slate-900 mt-1">12</p>
-                    </div>
-
-                    <!-- Normal -->
-                    <div class="bg-white border border-slate-200 p-4 rounded-2xl text-center shadow-sm">
-                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">NORMAL</p>
-                        <p class="text-2xl font-extrabold text-slate-900 mt-1">10</p>
-                    </div>
-
-                    <!-- Peringatan -->
-                    <div class="bg-white border border-slate-200 p-4 rounded-2xl text-center shadow-sm">
-                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">PERINGATAN</p>
-                        <p class="text-2xl font-extrabold text-slate-900 mt-1">2</p>
-                    </div>
-
+                <div>
+                    <h5 class="font-bold text-slate-800 text-base">{{ $room->name }}</h5>
+                    <p class="text-xs text-slate-400 font-medium">
+                        Lantai {{ $room->floor }} • {{ $r && $r->recorded_at->gt(now()->subMinutes(10)) ? 'Sensor aktif' : 'Sensor offline' }}
+                    </p>
+                    @if ($r)
+                        <p class="text-xs {{ $warn ? 'text-amber-700' : 'text-slate-600' }} font-semibold mt-1">
+                            {{ number_format($r->temperature, 1, ',', '.') }}°C
+                            <span class="text-slate-300 font-normal">|</span>
+                            {{ $r->humidity }}% kelembapan
+                        </p>
+                    @else
+                        <p class="text-xs text-slate-400 mt-1">Belum ada data</p>
+                    @endif
                 </div>
             </div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs font-semibold {{ $warn ? 'bg-amber-100 text-amber-800' : 'bg-sage-100 text-sage-800' }} px-3 py-1 rounded-full">
+                    {{ $warn ? 'Peringatan' : 'Normal' }}
+                </span>
+                <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:translate-x-1 transition"></i>
+            </div>
+        </div>
+    @empty
+        <p class="text-sm text-slate-500">Belum ada ruangan.</p>
+    @endforelse
+</div>
+
+<div class="pt-6">
+    <h4 class="text-base font-bold text-slate-800 mb-3">Ringkasan</h4>
+    <div class="grid grid-cols-3 gap-4 max-w-2xl">
+        @foreach ([['RUANGAN', $total], ['NORMAL', $normal], ['PERINGATAN', $warning]] as [$label, $val])
+            <div class="bg-white border border-slate-200 p-4 rounded-2xl text-center shadow-sm">
+                <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">{{ $label }}</p>
+                <p class="text-2xl font-extrabold text-slate-900 mt-1">{{ $val }}</p>
+            </div>
+        @endforeach
+    </div>
+</div>
 
         </main>
     </div>

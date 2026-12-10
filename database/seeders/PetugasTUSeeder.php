@@ -14,15 +14,15 @@ class PetugasTUSeeder extends Seeder
      */
     public function run(): void
     {
-        $tu = User::where('role', 'tu')->first() ?? new User();
-
-        $tu->forceFill([
-            'name'     => $tu->name ?: 'Sarah Amalia',
-            'email'    => $tu->email ?: 'tu@smartclassroom.sch.id',
-            'role'     => 'tu',
-            'status'   => 'Aktif',
-            'password' => Hash::make('tu12345'),
-        ])->save();
+        $tu = User::updateOrCreate(
+            ['email' => 'tu@smartclassroom.sch.id'],
+            [
+                'name' => 'Sarah Amalia',
+                'role' => 'tu',
+                'status' => 'Aktif',
+                'password' => Hash::make('tu12345'),
+            ],
+        );
 
         $this->command->info('Akun Petugas TU siap dipakai.');
         $this->command->info('Email         : '.$tu->email);

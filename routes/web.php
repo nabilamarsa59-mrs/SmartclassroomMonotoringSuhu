@@ -4,6 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\GuruAuthController;
 use App\Http\Middleware\HanyaGuru;
+use App\Http\Controllers\Walikelas\DashboardController;
+use App\Http\Controllers\Walikelas\RiwayatController;
+use App\Http\Controllers\Walikelas\RuanganController;
+use App\Http\Controllers\Api\SensorController;
 
 Route::get('/', function () {
     return redirect()->route('portal');
@@ -22,17 +26,9 @@ Route::post('/login', [GuruAuthController::class, 'login'])
 Route::post('/logout', [GuruAuthController::class, 'logout'])->name('logout');
 
 Route::prefix('walikelas')->name('walikelas.')->middleware(HanyaGuru::class)->group(function () {
-    Route::get('/dashboard', function () {
-        return view('WaliKelas.Dashboard');
-    })->name('dashboard');
-
-    Route::get('/ruangan', function () {
-        return view('WaliKelas.Ruangan');
-    })->name('ruangan');
-
-    Route::get('/riwayat', function () {
-        return view('WaliKelas.Riwayat');
-    })->name('riwayat');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/ruangan', [RuanganController::class, 'index'])->name('ruangan');
+    Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat');
 
     Route::get('/pengaturan', function () {
         return view('WaliKelas.Pengaturan');
@@ -58,3 +54,6 @@ Route::prefix('tu')->name('tu.')->group(function () {
     Route::post('/profil/foto', [PageController::class, 'profilFoto'])->name('profil.foto');
     Route::post('/keluar', [PageController::class, 'logout'])->name('keluar');
 });
+
+Route::post('/sensor-readings', [SensorController::class, 'store'])
+    ->middleware('throttle:60,1');
