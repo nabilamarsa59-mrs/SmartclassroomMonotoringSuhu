@@ -98,6 +98,13 @@ class RiwayatController extends Controller
         $thresholdPercent = (int) round((($tempMax - $chartMin) / $chartRange) * 100);
         $lastIndex = $sourceReadings->count() - 1;
 
+        $averageTemperature = $sourceReadings->isNotEmpty()
+            ? (float) $sourceReadings->avg('temperature')
+            : null;
+        $averageHumidity = $sourceReadings->isNotEmpty()
+            ? (float) $sourceReadings->avg('humidity')
+            : null;
+
         $bars = $sourceReadings->values()->map(function ($reading, $index) use ($chartMin, $chartRange, $tempMax, $lastIndex, $isOnline) {
             $temp = (float) $reading->temperature;
             $height = (int) max(16, min(100, round((($temp - $chartMin) / $chartRange) * 100)));
@@ -153,6 +160,8 @@ class RiwayatController extends Controller
             'chartTitle',
             'bars',
             'thresholdPercent',
+            'averageTemperature',
+            'averageHumidity',
             'warnings',
             'sensorId',
             'lastActiveLabel',

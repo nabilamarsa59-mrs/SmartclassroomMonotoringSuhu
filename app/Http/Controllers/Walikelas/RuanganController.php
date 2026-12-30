@@ -60,6 +60,13 @@ class RuanganController extends Controller
             $sourceReadings = $sourceReadings->slice(-8)->values();
         }
 
+        $averageTemperature = $sourceReadings->isNotEmpty()
+            ? (float) $sourceReadings->avg('temperature')
+            : null;
+        $averageHumidity = $sourceReadings->isNotEmpty()
+            ? (float) $sourceReadings->avg('humidity')
+            : null;
+
         // Skala sumbu-Y selaras antara batang grafik dan garis batas suhu normal (temp_max)
         $temps = $sourceReadings->pluck('temperature')->map(fn ($v) => (float) $v);
         $minTemp = $temps->isNotEmpty() ? $temps->min() : $tempMax - 4;
@@ -121,6 +128,8 @@ class RuanganController extends Controller
             'chartTitle',
             'bars',
             'thresholdPercent',
+            'averageTemperature',
+            'averageHumidity',
             'warnings',
             'sensorId',
             'lastActiveLabel',

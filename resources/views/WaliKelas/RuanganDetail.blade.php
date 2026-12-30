@@ -120,8 +120,8 @@
                 </div>
             @endif
 
-            <!-- 3 METRIC CARDS -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- METRIC CARDS -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
                 <!-- Card Suhu -->
                 <div class="bg-white border {{ $isTempWarning ? 'border-amber-200' : 'border-slate-200/80' }} rounded-2xl p-5 shadow-sm">
                     <p class="text-xs font-medium text-slate-500">
@@ -153,6 +153,36 @@
                     </p>
                     <p class="text-xs mt-2 {{ $isHumWarning ? 'text-amber-700 font-semibold' : 'text-slate-500' }}">
                         {{ $isOnline ? 'Status: ' : 'Status saat itu: ' }}{{ $humStatus }}
+                    </p>
+                </div>
+
+                <!-- Card Rata-Rata Suhu -->
+                <div class="bg-sage-50 border border-sage-200/80 rounded-2xl p-5 shadow-sm">
+                    <p class="text-xs font-medium text-sage-700">Rata-rata suhu</p>
+                    <p class="text-3xl sm:text-4xl font-bold text-sage-900 mt-2 tracking-tight">
+                        @if ($averageTemperature !== null)
+                            {{ number_format($averageTemperature, 1, ',', '.') }}°C
+                        @else
+                            —
+                        @endif
+                    </p>
+                    <p class="text-xs text-sage-700 mt-2">
+                        {{ $chartTitle === 'Suhu hari ini' ? 'Dari pembacaan hari ini' : 'Dari pembacaan terbaru' }}
+                    </p>
+                </div>
+
+                <!-- Card Rata-Rata Kelembapan -->
+                <div class="bg-white border border-slate-200/80 rounded-2xl p-5 shadow-sm">
+                    <p class="text-xs font-medium text-slate-500">Rata-rata kelembapan</p>
+                    <p class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2 tracking-tight">
+                        @if ($averageHumidity !== null)
+                            {{ number_format($averageHumidity, 1, ',', '.') }}%
+                        @else
+                            —
+                        @endif
+                    </p>
+                    <p class="text-xs text-slate-500 mt-2">
+                        {{ $chartTitle === 'Suhu hari ini' ? 'Dari pembacaan hari ini' : 'Dari pembacaan terbaru' }}
                     </p>
                 </div>
 
