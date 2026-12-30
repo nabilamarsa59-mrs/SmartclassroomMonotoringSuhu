@@ -123,7 +123,10 @@ class NotifikasiController extends Controller
      */
     private function buildNotifications(array $readIds): Collection
     {
-        $rooms = Room::with(['readings' => fn ($q) => $q->latest('recorded_at')->limit(5)])
+        $rooms = Room::with([
+                'latestReading',
+                'readings' => fn ($q) => $q->latest('recorded_at')->limit(5),
+            ])
             ->where('is_active', true)
             ->orderBy('floor')
             ->orderBy('name')
@@ -183,7 +186,7 @@ class NotifikasiController extends Controller
                     'group' => $this->groupLabel($timestamp),
                     'is_read' => in_array($id, $readIds, true),
                 ]);
-            } elseif ($latest->recorded_at->lte(now()->subMinutes(10))) {
+            } elseif (! $room->is_online) {
                 $id = "offline-{$room->id}-{$latest->id}";
 
                 $items->push([

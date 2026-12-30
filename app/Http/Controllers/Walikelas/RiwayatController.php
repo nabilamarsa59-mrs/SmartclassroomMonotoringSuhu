@@ -74,7 +74,7 @@ class RiwayatController extends Controller
         }
 
         $latest = $sourceReadings->last();
-        $isOnline = $isToday && ! $isDummyData && $latest && $latest->recorded_at->gt(now()->subMinutes(10));
+        $isOnline = $isToday && ! $isDummyData && $selectedRoom->is_online;
 
         $tempMax = (float) $selectedRoom->temp_max;
         $tempMaxLabel = $this->formatLimit($tempMax);

@@ -28,7 +28,7 @@ class RuanganController extends Controller
         abort_unless($room->is_active, 404);
 
         $latest = $room->latestReading;
-        $isOnline = $latest && $latest->recorded_at->gt(now()->subMinutes(10));
+        $isOnline = $room->is_online;
 
         $tempMax = (float) $room->temp_max;
         $tempMaxLabel = $this->formatLimit($tempMax);

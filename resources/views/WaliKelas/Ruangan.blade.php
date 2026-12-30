@@ -120,7 +120,7 @@
                 <div>
                     <h5 class="font-bold text-slate-800 text-base">{{ $room->name }}</h5>
                     <p class="text-xs text-slate-400 font-medium">
-                        Lantai {{ $room->floor }} • {{ $r && $r->recorded_at->gt(now()->subMinutes(10)) ? 'Sensor aktif' : 'Sensor tidak aktif' }}
+                        Lantai {{ $room->floor }} • {{ $room->is_online ? 'Sensor aktif' : 'Sensor tidak aktif' }}
                     </p>
                     @if ($r)
                         <p class="text-xs {{ $warn ? 'text-amber-700' : 'text-slate-600' }} font-semibold mt-1">
