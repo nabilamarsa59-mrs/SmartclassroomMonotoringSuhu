@@ -5,6 +5,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\GuruAuthController;
 use App\Http\Middleware\HanyaGuru;
 use App\Http\Controllers\Walikelas\DashboardController;
+use App\Http\Controllers\Walikelas\NotifikasiController;
 use App\Http\Controllers\Walikelas\RiwayatController;
 use App\Http\Controllers\Walikelas\RuanganController;
 use App\Http\Controllers\Api\SensorController;
@@ -29,6 +30,9 @@ Route::prefix('walikelas')->name('walikelas.')->middleware(HanyaGuru::class)->gr
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/ruangan', [RuanganController::class, 'index'])->name('ruangan');
     Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat');
+    Route::get('/notifikasi', [NotifikasiController::class, 'index'])->name('notifikasi');
+    Route::post('/notifikasi/baca', [NotifikasiController::class, 'markRead'])->name('notifikasi.baca');
+    Route::post('/notifikasi/baca-semua', [NotifikasiController::class, 'markAllRead'])->name('notifikasi.baca-semua');
 
     Route::get('/pengaturan', function () {
         return view('WaliKelas.Pengaturan');

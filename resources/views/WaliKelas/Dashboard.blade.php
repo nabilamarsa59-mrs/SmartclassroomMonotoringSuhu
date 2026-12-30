@@ -29,55 +29,15 @@
     </script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
 </head>
-<body class="bg-[#f8faf8] text-slate-800 font-sans antialiased min-h-screen flex">
+<body class="bg-[#f8faf8] text-slate-800 antialiased min-h-screen flex">
 
-    <!-- SIDEBAR -->
-    <aside class="w-64 bg-white border-r border-sage-100 flex flex-col justify-between hidden md:flex shrink-0">
-        <div>
-            <!-- Header Brand -->
-            <div class="p-6 flex items-center gap-3 border-b border-sage-100">
-                <div class="w-10 h-10 rounded-xl bg-sage-100 flex items-center justify-center text-sage-600">
-                    <i data-lucide="thermometer"></i>
-                </div>
-                <div>
-                    <h1 class="font-bold text-slate-800 text-base leading-tight">SmartClassroom</h1>
-                    <p class="text-xs text-slate-500">Monitoring Suhu Ruangan</p>
-                </div>
-            </div>
-
-            <!-- Profile Info -->
-            <div class="p-4 mx-4 my-4 bg-sage-50 rounded-xl border border-sage-100 flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-sage-200 flex items-center justify-center text-sage-700 font-semibold text-sm">
-                    NB
-                </div>
-                <div>
-                    <p class="text-sm font-bold text-slate-800">Bu Nabila</p>
-                    <p class="text-xs text-slate-500">Guru</p>
-                </div>
-            </div>
-
-            <!-- Nav Links -->
-            <nav class="px-4 space-y-1">
-                <a href="{{ route('walikelas.dashboard') }}" class="flex items-center gap-3 px-4 py-3 text-sm {{ request()->routeIs('walikelas.dashboard') ? 'font-semibold text-sage-700 bg-sage-100/80' : 'font-medium text-slate-600 hover:bg-sage-50 hover:text-sage-700' }} rounded-xl transition">
-                    <i data-lucide="home" class="w-5 h-5"></i>
-                    <span>Beranda</span>
-                </a>
-                <a href="{{ route('walikelas.ruangan') }}" class="flex items-center gap-3 px-4 py-3 text-sm {{ request()->routeIs('walikelas.ruangan') ? 'font-semibold text-sage-700 bg-sage-100/80' : 'font-medium text-slate-600 hover:bg-sage-50 hover:text-sage-700' }} rounded-xl transition">
-                    <i data-lucide="layout-grid" class="w-5 h-5"></i>
-                    <span>Ruangan</span>
-                </a>
-                <a href="{{ route('walikelas.riwayat') }}" class="flex items-center gap-3 px-4 py-3 text-sm {{ request()->routeIs('walikelas.riwayat') ? 'font-semibold text-sage-700 bg-sage-100/80' : 'font-medium text-slate-600 hover:bg-sage-50 hover:text-sage-700' }} rounded-xl transition">
-                    <i data-lucide="clock" class="w-5 h-5"></i>
-                    <span>Riwayat</span>
-                </a>
-                <a href="{{ route('walikelas.pengaturan') }}" class="flex items-center gap-3 px-4 py-3 text-sm {{ request()->routeIs('walikelas.pengaturan') ? 'font-semibold text-sage-700 bg-sage-100/80' : 'font-medium text-slate-600 hover:bg-sage-50 hover:text-sage-700' }} rounded-xl transition">
-                    <i data-lucide="user" class="w-5 h-5"></i>
-                    <span>Profil</span>
-                </a>
-            </nav>
-        </div>
-    </aside>
+    @include('WaliKelas.partials.sidebar', ['activeMenu' => 'dashboard'])
 
     <!-- MAIN CONTENT AREA -->
     <div class="flex-1 flex flex-col min-w-0">
@@ -91,10 +51,10 @@
             </div>
             
             <div class="flex items-center gap-4">
-                <button class="relative p-2.5 bg-sage-50 text-slate-600 hover:text-sage-700 rounded-xl border border-sage-100 transition">
+                <a href="{{ route('walikelas.notifikasi', ['dari' => 'dashboard']) }}" title="Notifikasi" class="relative p-2.5 bg-sage-50 text-slate-600 hover:text-sage-700 rounded-xl border border-sage-100 transition">
                     <i data-lucide="bell" class="w-5 h-5"></i>
                     <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full ring-2 ring-white"></span>
-                </button>
+                </a>
             </div>
         </header>
 
