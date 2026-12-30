@@ -13,8 +13,20 @@ use Illuminate\View\View;
 
 class NotifikasiController extends Controller
 {
-    private const READ_SESSION_KEY = 'walikelas_read_notifications';
+    public const READ_SESSION_KEY = 'walikelas_read_notifications';
     private const ORIGIN_SESSION_KEY = 'walikelas_notif_origin';
+
+    /**
+     * Hitung jumlah notifikasi belum dibaca untuk sesi pengguna saat ini.
+     */
+    public static function unreadCount(Request $request): int
+    {
+        $readIds = $request->session()->get(self::READ_SESSION_KEY, []);
+
+        return (new self())->buildNotifications($readIds)
+            ->where('is_read', false)
+            ->count();
+    }
 
     /** @var array<string, string> */
     private const ALLOWED_ORIGINS = [

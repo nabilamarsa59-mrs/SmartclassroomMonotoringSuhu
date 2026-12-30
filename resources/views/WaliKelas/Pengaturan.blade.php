@@ -48,22 +48,19 @@
     <div class="flex-1 flex flex-col min-w-0">
         
         <!-- TOP HEADER NAVBAR -->
-        <header class="bg-white border-b border-sage-100 px-6 py-4 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <button class="md:hidden text-slate-600 hover:text-slate-900">
+        <header class="h-20 bg-white border-b border-sage-100 px-6 flex items-center justify-between gap-4 shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <button class="md:hidden text-slate-600 hover:text-slate-900 shrink-0">
                     <i data-lucide="menu" class="w-6 h-6"></i>
                 </button>
-                <div>
-                    <h2 class="text-xl font-bold text-slate-800">Pengaturan Pengguna</h2>
-                    <p class="text-xs text-slate-500">Kelola informasi data diri dan akun Anda</p>
+                <div class="min-w-0">
+                    <h2 class="text-xl font-bold text-slate-800 leading-tight truncate">Pengaturan Pengguna</h2>
+                    <p class="text-xs text-slate-500 truncate">Kelola informasi data diri dan akun Anda</p>
                 </div>
             </div>
             
             <div class="flex items-center gap-4">
-                <a href="{{ route('walikelas.notifikasi', ['dari' => 'pengaturan']) }}" title="Notifikasi" class="relative p-2.5 bg-sage-50 text-slate-600 hover:text-sage-700 rounded-xl border border-sage-100 transition">
-                    <i data-lucide="bell" class="w-5 h-5"></i>
-                    <span class="absolute top-2 right-2 w-2.5 h-2.5 bg-amber-500 rounded-full ring-2 ring-white"></span>
-                </a>
+                @include('WaliKelas.partials.notification-bell', ['dari' => 'pengaturan'])
             </div>
         </header>
 

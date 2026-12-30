@@ -24,7 +24,7 @@
 <aside class="w-64 bg-white border-r border-sage-100 flex flex-col justify-between hidden md:flex shrink-0 min-h-screen">
     <div>
         <!-- Header Brand -->
-        <div class="p-6 flex items-center gap-3 border-b border-sage-100">
+        <div class="h-20 px-6 flex items-center gap-3 border-b border-sage-100 shrink-0">
             <div class="w-10 h-10 rounded-xl bg-sage-100 flex items-center justify-center text-sage-600 font-bold">
                 <i data-lucide="thermometer" class="w-6 h-6"></i>
             </div>

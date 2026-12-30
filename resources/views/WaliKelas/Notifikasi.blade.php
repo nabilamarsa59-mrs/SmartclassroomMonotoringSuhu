@@ -43,7 +43,7 @@
     <!-- MAIN CONTENT AREA -->
     <div class="flex-1 flex flex-col min-w-0">
         <!-- TOP HEADER NAVBAR (Konsisten dengan halaman utama Guru) -->
-        <header class="bg-white border-b border-sage-100 px-6 py-4 flex items-center justify-between gap-4">
+        <header class="h-20 bg-white border-b border-sage-100 px-6 flex items-center justify-between gap-4 shrink-0">
             <div class="flex items-center gap-3 min-w-0">
                 <button type="button" onclick="toggleMobileMenu()" class="md:hidden text-slate-600 hover:text-slate-900 shrink-0" aria-label="Buka menu">
                     <i data-lucide="menu" class="w-6 h-6"></i>

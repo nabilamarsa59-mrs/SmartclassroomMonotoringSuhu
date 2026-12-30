@@ -42,19 +42,16 @@
     <!-- MAIN CONTENT AREA -->
     <div class="flex-1 flex flex-col min-w-0">
         <!-- TOP HEADER NAVBAR -->
-        <header class="bg-white border-b border-sage-100 px-6 py-4 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <button class="md:hidden text-slate-600 hover:text-slate-900">
+        <header class="h-20 bg-white border-b border-sage-100 px-6 flex items-center justify-between gap-4 shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <button class="md:hidden text-slate-600 hover:text-slate-900 shrink-0">
                     <i data-lucide="menu" class="w-6 h-6"></i>
                 </button>
-                <h2 class="text-xl font-bold text-slate-800">Dashboard Utama</h2>
+                <h2 class="text-xl font-bold text-slate-800 leading-tight truncate">Dashboard Utama</h2>
             </div>
             
             <div class="flex items-center gap-4">
-                <a href="{{ route('walikelas.notifikasi', ['dari' => 'dashboard']) }}" title="Notifikasi" class="relative p-2.5 bg-sage-50 text-slate-600 hover:text-sage-700 rounded-xl border border-sage-100 transition">
-                    <i data-lucide="bell" class="w-5 h-5"></i>
-                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full ring-2 ring-white"></span>
-                </a>
+                @include('WaliKelas.partials.notification-bell', ['dari' => 'dashboard'])
             </div>
         </header>
 
