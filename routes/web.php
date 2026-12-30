@@ -29,6 +29,7 @@ Route::post('/logout', [GuruAuthController::class, 'logout'])->name('logout');
 Route::prefix('walikelas')->name('walikelas.')->middleware(HanyaGuru::class)->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/ruangan', [RuanganController::class, 'index'])->name('ruangan');
+    Route::get('/ruangan/{room}', [RuanganController::class, 'show'])->name('ruangan.show');
     Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat');
     Route::get('/notifikasi', [NotifikasiController::class, 'index'])->name('notifikasi');
     Route::post('/notifikasi/baca', [NotifikasiController::class, 'markRead'])->name('notifikasi.baca');

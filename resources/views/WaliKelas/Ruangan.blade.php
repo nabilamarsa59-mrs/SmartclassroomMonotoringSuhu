@@ -113,8 +113,9 @@
             $r = $room->latestReading;
             $warn = $room->status === 'warning';
         @endphp
-        <div class="room-card bg-white border {{ $warn ? 'border-amber-200/80 hover:border-amber-300' : 'border-slate-100 hover:border-sage-200' }} p-5 rounded-2xl flex items-center justify-between shadow-sm transition cursor-pointer group"
-             data-status="{{ $room->status }}" data-name="{{ strtolower($room->name) }}">
+        <a href="{{ route('walikelas.ruangan.show', $room) }}"
+           class="room-card bg-white border {{ $warn ? 'border-amber-200/80 hover:border-amber-300' : 'border-slate-100 hover:border-sage-200' }} p-5 rounded-2xl flex items-center justify-between shadow-sm transition cursor-pointer group"
+           data-status="{{ $room->status }}" data-name="{{ strtolower($room->name) }}">
             <div class="flex items-center gap-4">
                 <div class="w-12 h-12 rounded-full border-2 {{ $warn ? 'border-amber-600 bg-amber-50 text-amber-600' : 'border-sage-600 bg-sage-50 text-sage-600' }} flex items-center justify-center shrink-0">
                     <i data-lucide="{{ $warn ? 'thermometer-sun' : 'thermometer' }}" class="w-6 h-6"></i>
@@ -122,7 +123,7 @@
                 <div>
                     <h5 class="font-bold text-slate-800 text-base">{{ $room->name }}</h5>
                     <p class="text-xs text-slate-400 font-medium">
-                        Lantai {{ $room->floor }} • {{ $r && $r->recorded_at->gt(now()->subMinutes(10)) ? 'Sensor aktif' : 'Sensor offline' }}
+                        Lantai {{ $room->floor }} • {{ $r && $r->recorded_at->gt(now()->subMinutes(10)) ? 'Sensor aktif' : 'Sensor tidak aktif' }}
                     </p>
                     @if ($r)
                         <p class="text-xs {{ $warn ? 'text-amber-700' : 'text-slate-600' }} font-semibold mt-1">
@@ -141,7 +142,7 @@
                 </span>
                 <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:translate-x-1 transition"></i>
             </div>
-        </div>
+        </a>
     @empty
         <p class="text-sm text-slate-500">Belum ada ruangan.</p>
     @endforelse
