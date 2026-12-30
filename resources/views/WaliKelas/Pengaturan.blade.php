@@ -65,7 +65,7 @@
         </header>
 
         <!-- MAIN CONTAINER -->
-        <main class="p-6 md:p-8 flex-1 overflow-y-auto max-w-4xl space-y-6">
+        <main class="p-6 md:p-8 flex-1 overflow-y-auto space-y-6 w-full">
             
             <!-- Pengaturan HEADER CARD -->
             <div class="bg-white border border-slate-100 p-6 rounded-2xl shadow-sm flex flex-col sm:flex-row items-center gap-6">

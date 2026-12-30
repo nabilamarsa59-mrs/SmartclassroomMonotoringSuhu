@@ -103,7 +103,7 @@
         </div>
 
         <!-- MAIN CONTAINER -->
-        <main class="p-6 md:p-8 flex-1 overflow-y-auto space-y-5 max-w-6xl w-full">
+        <main class="p-6 md:p-8 flex-1 overflow-y-auto space-y-5 w-full">
 
             @if (! $selectedRoom)
                 <div class="bg-white border border-slate-200/80 rounded-2xl p-10 text-center">
